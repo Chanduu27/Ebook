@@ -1,0 +1,1093 @@
+styles/PaymentPage.css
+.payment-page {
+  padding: 40px 0;
+  min-height: 80vh;
+  background: #f8f9fa;
+  animation: fadeInPage 0.8s ease-out;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #007bff;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 30px;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.back-btn::before {
+  content: '';
+  position: absolute;
+  left: -100%;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: #007bff;
+  transition: left 0.3s ease;
+}
+
+.back-btn:hover {
+  color: #0056b3;
+  transform: translateX(-5px);
+}
+
+.back-btn:hover::before {
+  left: 0;
+}
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: slideUpLayout 0.8s ease-out 0.2s both;
+}
+
+@keyframes slideUpLayout {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payment-summary {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  height: fit-content;
+  box-shadow: 
+    0 10px 30px rgba(0,0,0,0.1),
+    0 1px 8px rgba(0,0,0,0.05);
+  animation: cardSlideIn 0.6s ease-out 0.4s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.payment-summary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: slideRight 0.8s ease-out 0.6s forwards;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px) rotateY(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+@keyframes slideRight {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.payment-summary h2 {
+  margin-bottom: 20px;
+  color: #333;
+  animation: textGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from {
+    text-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(102, 126, 234, 0.6);
+  }
+}
+
+.course-card-summary {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border-left: 4px solid #007bff;
+  position: relative;
+  overflow: hidden;
+  animation: pulseBackground 3s ease-in-out infinite;
+}
+
+@keyframes pulseBackground {
+  0%, 100% {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  }
+  50% {
+    background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+  }
+}
+
+.course-card-summary::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: rotate(45deg);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+.course-card-summary h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.instructor, .duration, .level {
+  margin: 5px 0;
+  color: #666;
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.price-section {
+  margin-top: 15px;
+  animation: pricePulse 2s ease-in-out infinite;
+}
+
+@keyframes pricePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.course-price {
+  font-size: 28px;
+  font-weight: bold;
+  color: #007bff;
+  text-shadow: 0 2px 10px rgba(0,123,255,0.3);
+  animation: priceGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes priceGlow {
+  from {
+    text-shadow: 0 0 5px rgba(0,123,255,0.3);
+  }
+  to {
+    text-shadow: 0 0 20px rgba(0,123,255,0.6);
+  }
+}
+
+.features-list h4 {
+  margin-bottom: 10px;
+  color: #333;
+  animation: slideInLeft 0.6s ease-out 0.5s both;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.features-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.features-list li {
+  padding: 8px 0;
+  color: #28a745;
+  border-bottom: 1px solid #eee;
+  animation: featureSlideIn 0.5s ease-out both;
+}
+
+.features-list li:nth-child(1) { animation-delay: 0.6s; }
+.features-list li:nth-child(2) { animation-delay: 0.7s; }
+.features-list li:nth-child(3) { animation-delay: 0.8s; }
+.features-list li:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes featureSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.features-list li:last-child {
+  border-bottom: none;
+}
+
+.payment-form-container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 
+    0 10px 30px rgba(0,0,0,0.1),
+    0 1px 8px rgba(0,0,0,0.05);
+  animation: cardSlideInRight 0.6s ease-out 0.4s both;
+}
+
+@keyframes cardSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px) rotateY(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+.payment-form-container h2 {
+  margin-bottom: 20px;
+  color: #333;
+  animation: textGlow 2s ease-in-out infinite alternate 0.5s;
+}
+
+/* Payment Methods */
+.payment-methods {
+  margin-bottom: 30px;
+  animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.payment-methods h3 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  animation: optionReveal 0.5s ease-out both;
+}
+
+.payment-option:nth-child(1) { animation-delay: 0.7s; }
+.payment-option:nth-child(2) { animation-delay: 0.8s; }
+.payment-option:nth-child(3) { animation-delay: 0.9s; }
+
+@keyframes optionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.payment-option::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+.payment-option:hover::before {
+  left: 100%;
+}
+
+.payment-option:hover {
+  border-color: #007bff;
+  background: #f8f9ff;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,123,255,0.15);
+}
+
+.payment-option input[type="radio"] {
+  margin-right: 15px;
+  transform: scale(1.2);
+  transition: all 0.3s ease;
+}
+
+.payment-option-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.payment-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  transition: all 0.3s ease;
+  animation: iconBounce 0.6s ease-out;
+}
+
+@keyframes iconBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+.payment-icon.phonepe {
+  background: linear-gradient(135deg, #5F259F, #8B5CF6);
+  box-shadow: 0 4px 15px rgba(95, 37, 159, 0.3);
+}
+
+.payment-icon.card {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.payment-icon.bank {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+  animation: formGroupSlide 0.5s ease-out both;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.8s; }
+.form-group:nth-child(2) { animation-delay: 0.9s; }
+.form-group:nth-child(3) { animation-delay: 1s; }
+
+@keyframes formGroupSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #fafbfc;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #007bff;
+  background: white;
+  box-shadow: 
+    0 0 0 3px rgba(0,123,255,0.1),
+    0 4px 15px rgba(0,123,255,0.2);
+  transform: translateY(-2px);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  animation: formRowReveal 0.6s ease-out 1s both;
+}
+
+@keyframes formRowReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pay-now-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  animation: buttonPulse 2s ease-in-out infinite;
+}
+
+@keyframes buttonPulse {
+  0%, 100% {
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 25px rgba(40, 167, 69, 0.6);
+  }
+}
+
+.pay-now-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.pay-now-btn:hover::before {
+  left: 100%;
+}
+
+.pay-now-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #218838, #1aa179);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(40, 167, 69, 0.5);
+}
+
+.pay-now-btn:active:not(:disabled) {
+  transform: translateY(-1px) scale(1.01);
+}
+
+.pay-now-btn:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  animation: none;
+  transform: none;
+}
+
+.direct-pay {
+  background: linear-gradient(135deg, #5F259F, #8B5CF6);
+  animation: phonePePulse 2s ease-in-out infinite;
+}
+
+@keyframes phonePePulse {
+  0%, 100% {
+    box-shadow: 0 5px 15px rgba(95, 37, 159, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 25px rgba(95, 37, 159, 0.6);
+  }
+}
+
+.direct-pay:hover:not(:disabled) {
+  background: linear-gradient(135deg, #4a1d7a, #7c3aed);
+}
+
+.security-notice {
+  text-align: center;
+  margin-top: 15px;
+  color: #6c757d;
+  font-size: 14px;
+  animation: fadeIn 1s ease-out 1.2s both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Enhanced Modal Animations */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: modalOverlayIn 0.3s ease-out;
+}
+
+@keyframes modalOverlayIn {
+  from {
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+  }
+}
+
+.phonepe-modal {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255,255,255,0.1);
+  animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 30px;
+  border-bottom: 1px solid #e9ecef;
+  background: linear-gradient(135deg, #5F259F, #8B5CF6);
+  color: white;
+  border-radius: 20px 20px 0 0;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+  padding: 5px;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.modal-content {
+  padding: 30px;
+}
+
+.phonepe-animation {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.phonepe-logo {
+  background: linear-gradient(135deg, #5F259F, #8B5CF6);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 1.5rem;
+  display: inline-block;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 25px rgba(95, 37, 159, 0.4);
+  animation: logoPulse 2s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 25px rgba(95, 37, 159, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(95, 37, 159, 0.6);
+  }
+}
+
+.wave-animation {
+  width: 80px;
+  height: 40px;
+  background: linear-gradient(90deg, #5F259F, #8B5CF6);
+  border-radius: 40px 40px 0 0;
+  margin: 0 auto 25px;
+  position: relative;
+  animation: wave 2s ease-in-out infinite;
+  box-shadow: 0 5px 15px rgba(95, 37, 159, 0.3);
+}
+
+@keyframes wave {
+  0%, 100% { 
+    transform: scaleX(1) translateY(0);
+  }
+  25% {
+    transform: scaleX(1.1) translateY(-5px);
+  }
+  50% {
+    transform: scaleX(0.9) translateY(5px);
+  }
+  75% {
+    transform: scaleX(1.05) translateY(-3px);
+  }
+}
+
+.payment-info {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  text-align: center;
+  border-left: 4px solid #5F259F;
+  animation: infoSlideIn 0.6s ease-out;
+}
+
+@keyframes infoSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.amount {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #28a745;
+  margin-bottom: 8px;
+  animation: amountGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes amountGlow {
+  from {
+    text-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(40, 167, 69, 0.6);
+  }
+}
+
+.course-name {
+  color: #666;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.payment-steps {
+  background: linear-gradient(135deg, #e7f3ff, #d4edff);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #b3d9ff;
+  animation: stepsReveal 0.6s ease-out 0.3s both;
+}
+
+@keyframes stepsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.payment-steps h4 {
+  margin: 0 0 15px 0;
+  color: #007bff;
+  font-size: 1.1rem;
+}
+
+.payment-steps ol {
+  margin: 0;
+  padding-left: 20px;
+  color: #333;
+}
+
+.payment-steps li {
+  margin-bottom: 8px;
+  padding: 5px 0;
+  animation: stepItemFade 0.5s ease-out both;
+}
+
+.payment-steps li:nth-child(1) { animation-delay: 0.4s; }
+.payment-steps li:nth-child(2) { animation-delay: 0.5s; }
+.payment-steps li:nth-child(3) { animation-delay: 0.6s; }
+.payment-steps li:nth-child(4) { animation-delay: 0.7s; }
+
+@keyframes stepItemFade {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+}
+
+.action-buttons button {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Payment Processing */
+.payment-processing {
+  text-align: center;
+  padding: 50px 30px;
+  animation: processingFadeIn 0.5s ease-out;
+}
+
+@keyframes processingFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.loading-spinner {
+  width: 80px;
+  height: 80px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #5F259F;
+  border-right: 4px solid #8B5CF6;
+  border-bottom: 4px solid #5F259F;
+  border-radius: 50%;
+  animation: spinGlow 1.5s linear infinite;
+  margin: 0 auto 25px;
+  position: relative;
+}
+
+@keyframes spinGlow {
+  0% {
+    transform: rotate(0deg);
+    box-shadow: 0 0 10px rgba(95, 37, 159, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(95, 37, 159, 0.6);
+  }
+  100% {
+    transform: rotate(360deg);
+    box-shadow: 0 0 10px rgba(95, 37, 159, 0.3);
+  }
+}
+
+.payment-processing h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.payment-processing p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.processing-animation {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background: #5F259F;
+  border-radius: 50%;
+  animation: bounce 1.4s ease-in-out infinite both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+.dot:nth-child(3) { animation-delay: 0s; }
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Success animation */
+.success-animation {
+  text-align: center;
+  padding: 40px 20px;
+  animation: successReveal 0.6s ease-out;
+}
+
+@keyframes successReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.success-checkmark {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  position: relative;
+}
+
+.check-icon {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  border-radius: 50%;
+  box-sizing: content-box;
+  border: 4px solid #28a745;
+  animation: checkmarkFill 0.4s ease-in-out 0.4s both;
+}
+
+@keyframes checkmarkFill {
+  0% {
+    box-shadow: inset 0 0 0 0 #28a745;
+  }
+  100% {
+    box-shadow: inset 0 0 0 40px #28a745;
+  }
+}
+
+.icon-line {
+  height: 5px;
+  background-color: white;
+  display: block;
+  border-radius: 2px;
+  position: absolute;
+  z-index: 10;
+  animation: iconLineTip 0.3s ease-in-out both;
+}
+
+.line-tip {
+  top: 46px;
+  left: 14px;
+  width: 25px;
+  transform: rotate(45deg);
+  animation: iconLineTip 0.3s ease-in-out 0.8s both;
+}
+
+.line-long {
+  top: 38px;
+  right: 8px;
+  width: 47px;
+  transform: rotate(-45deg);
+  animation: iconLineLong 0.3s ease-in-out 1.2s both;
+}
+
+@keyframes iconLineTip {
+  0% {
+    width: 0;
+    left: 1px;
+    top: 19px;
+  }
+  100% {
+    width: 25px;
+    left: 14px;
+    top: 46px;
+  }
+}
+
+@keyframes iconLineLong {
+  0% {
+    width: 0;
+    right: 46px;
+    top: 54px;
+  }
+  100% {
+    width: 47px;
+    right: 8px;
+    top: 38px;
+  }
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+  .payment-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .payment-page {
+    padding: 20px 0;
+  }
+  
+  .payment-summary,
+  .payment-form-container {
+    padding: 20px;
+  }
+  
+  .modal-overlay {
+    padding: 10px;
+  }
+  
+  .phonepe-modal {
+    max-height: 95vh;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .modal-header {
+    padding: 20px 25px;
+  }
+  
+  .modal-content {
+    padding: 20px;
+  }
+  
+  /* Mobile-specific animations */
+  .payment-option:hover {
+    transform: none;
+  }
+  
+  .pay-now-btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Accessibility: Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
